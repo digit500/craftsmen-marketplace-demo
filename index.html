@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Håndverkere - Find Your Perfect Craftsman</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <span class="logo-icon">🔨</span>
+                <span class="logo-text">Håndverkere</span>
+            </div>
+            <div class="nav-links">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#craftsmen" class="nav-link">Find Craftsmen</a>
+                <a href="#wizard" class="nav-link">AI Project Wizard</a>
+                <a href="#post-job" class="nav-link">Post a Job</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <h1 class="hero-title">Find the Perfect Craftsman for Your Project</h1>
+            <p class="hero-subtitle">Connect with skilled professionals across Norway. Get instant quotes and AI-powered project planning.</p>
+            
+            <div class="search-box">
+                <input type="text" id="tradeSearch" placeholder="What trade do you need? (e.g., carpenter, electrician, plumber)" class="search-input">
+                <input type="text" id="locationSearch" placeholder="Location (e.g., Oslo, Bergen, Trondheim)" class="search-input">
+                <button onclick="searchCraftsmen()" class="btn btn-primary">Search Craftsmen</button>
+            </div>
+
+            <div class="quick-actions">
+                <button onclick="showSection('wizard')" class="btn btn-secondary">
+                    <span>✨</span> Try AI Project Wizard
+                </button>
+                <button onclick="showSection('post-job')" class="btn btn-outline">
+                    <span>📝</span> Post a Job
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Craftsmen Results Section -->
+    <section id="craftsmen" class="section craftsmen-section" style="display: none;">
+        <div class="container">
+            <h2 class="section-title">Available Craftsmen</h2>
+            <div id="craftsmenResults" class="craftsmen-grid"></div>
+        </div>
+    </section>
+
+    <!-- AI Project Wizard -->
+    <section id="wizard" class="section wizard-section" style="display: none;">
+        <div class="container">
+            <h2 class="section-title">
+                <span class="ai-badge">AI-Powered</span> Project Scope Wizard
+            </h2>
+            <p class="section-subtitle">Describe your project and let our AI help you plan it</p>
+
+            <div class="wizard-container">
+                <div class="wizard-step" id="wizardStep1">
+                    <h3>Tell us about your project</h3>
+                    <textarea id="projectDescription" placeholder="Describe what you want to build or renovate... (e.g., 'I want to renovate my kitchen, install new cabinets, and update the electrical work')" rows="6"></textarea>
+                    <button onclick="analyzeProject()" class="btn btn-primary">
+                        <span>✨</span> Analyze with AI
+                    </button>
+                </div>
+
+                <div class="wizard-results" id="wizardResults" style="display: none;">
+                    <div class="ai-analysis">
+                        <h3>
+                            <span class="ai-icon">🤖</span> AI Analysis Complete
+                        </h3>
+                        <div id="analysisContent"></div>
+                        <button onclick="findMatchingCraftsmen()" class="btn btn-primary">Find Matching Craftsmen</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Post Job Section -->
+    <section id="post-job" class="section post-job-section" style="display: none;">
+        <div class="container">
+            <h2 class="section-title">Post a New Job</h2>
+            
+            <div class="job-form">
+                <div class="form-group">
+                    <label>Job Title</label>
+                    <input type="text" id="jobTitle" placeholder="e.g., Kitchen Renovation">
+                </div>
+
+                <div class="form-group">
+                    <label>Trade Required</label>
+                    <select id="jobTrade">
+                        <option value="">Select a trade...</option>
+                        <option value="carpenter">Carpenter (Tømrer)</option>
+                        <option value="electrician">Electrician (Elektriker)</option>
+                        <option value="plumber">Plumber (Rørlegger)</option>
+                        <option value="painter">Painter (Maler)</option>
+                        <option value="hvac">HVAC Technician</option>
+                        <option value="mason">Mason (Murer)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Location</label>
+                    <input type="text" id="jobLocation" placeholder="City or region">
+                </div>
+
+                <div class="form-group">
+                    <label>Project Description</label>
+                    <textarea id="jobDescription" rows="5" placeholder="Describe your project in detail..."></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Budget Range (NOK)</label>
+                        <input type="text" id="jobBudget" placeholder="e.g., 50,000 - 100,000">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Timeline</label>
+                        <input type="text" id="jobTimeline" placeholder="e.g., 2-3 weeks">
+                    </div>
+                </div>
+
+                <button onclick="postJob()" class="btn btn-primary">Post Job & Find Matches</button>
+            </div>
+
+            <div id="jobPosted" class="job-posted" style="display: none;">
+                <div class="success-message">
+                    <span class="success-icon">✅</span>
+                    <h3>Job Posted Successfully!</h3>
+                    <p>We're matching you with qualified craftsmen...</p>
+                </div>
+                <div id="matchedCraftsmen"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Modal -->
+    <div id="bookingModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeBooking()">&times;</span>
+            <h2>Book Consultation</h2>
+            <div id="bookingContent"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
